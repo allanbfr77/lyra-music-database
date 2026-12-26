@@ -14,8 +14,16 @@ export type PreparedSong<T> = {
   lyrics: string;
 };
 
+/**
+ * Folds accents/case and collapses runs of spaces/punctuation into one
+ * space, so "tua voz senhor" matches "tua voz, senhor" and a stray
+ * double space from fast typing doesn't break the match.
+ */
 function normalize(value: string) {
-  return foldAccents(value).toLocaleLowerCase('pt-BR');
+  return foldAccents(value)
+    .toLocaleLowerCase('pt-BR')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
 }
 
 const foldedCache = new WeakMap<object, { title: string; artist: string; lyrics: string }>();

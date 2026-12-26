@@ -19,36 +19,27 @@ export function foldAccents(value: string): string {
   return value.normalize('NFD').replace(/\p{M}/gu, '');
 }
 
-function escapeRegexLiteral(char: string): string {
-  // Character classes keep the PostgREST filter free of backslashes.
-  // Inside quotes, "." and "(" stay part of the value instead of the syntax.
-  // A leading caret would negate the class, so it is escaped on its own.
-  if (char === ']') return '[]]';
-  if (char === '^') return '\\^';
-  if (char === '\\') return '';
-  if ('.*+?${}()|[-'.includes(char)) return `[${char}]`;
-  return char;
-}
-
 /**
- * PostgreSQL `~*` pattern that matches the term with or without accents.
- * "vovô" and "vovo" produce the same pattern.
+ * PostgreSQL `~*` pattern that matches the term with or without accents,
+ * and treats any run of spaces/punctuation as interchangeable: a query
+ * typed as "tua voz senhor" also matches "tua voz, senhor" in the text.
  */
 export function accentInsensitivePattern(value: string): string {
   let pattern = '';
+  let pendingSeparator = false;
   for (const char of value) {
     const base = foldAccents(char).toLowerCase();
     if (!base) continue;
+    if (!/^[a-z0-9]$/.test(base)) {
+      pendingSeparator = true;
+      continue;
+    }
+    if (pendingSeparator && pattern) {
+      pattern += '[[:space:][:punct:]]*';
+    }
+    pendingSeparator = false;
     const group = ACCENT_CLASS[base];
-    if (group) {
-      pattern += `[${group}]`;
-      continue;
-    }
-    if (/^[a-z0-9]$/.test(base)) {
-      pattern += base;
-      continue;
-    }
-    pattern += escapeRegexLiteral(char);
+    pattern += group ? `[${group}]` : base;
   }
   return pattern;
 }
