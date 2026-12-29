@@ -5,7 +5,7 @@ import AdminBackButton from '@/components/AdminBackButton';
 import { ADMIN_HOME, getAuthSession } from '@/lib/auth';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Lyra Database' },
+  title: 'Admin',
   robots: { index: false, follow: false },
 };
 export const dynamic = 'force-dynamic';

@@ -10,30 +10,32 @@ import { THEME_COLOR, THEME_INIT_SCRIPT } from '@/lib/theme';
 /** Base da CMG Sans (OFL). Se a CMG Sans estiver instalada no sistema, ela prevalece nos slides. */
 const slidesSans = Montserrat({
   weight: '700',
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-slides',
   display: 'swap',
+  preload: false,
 });
 
 const sansBody = Montserrat({
   weight: ['400', '500', '600', '700'],
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
 
 const plexMono = IBM_Plex_Mono({
   weight: ['400', '500', '600'],
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: 'Banco de Músicas do Lyra',
-    template: '%s · Banco de Músicas do Lyra',
+    default: 'Lyra · Banco de Músicas INVB',
+    template: '%s · Lyra',
   },
   description: 'Letras das músicas do Lyra.',
   // description anterior: 'Letras e cifras em todos os tons, com link direto para cada tom.',
@@ -98,7 +100,6 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: 'cover',
   // Valor inicial (tema escuro, o padrão); o botão sol/lua atualiza em runtime.
   themeColor: THEME_COLOR.dark,

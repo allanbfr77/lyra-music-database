@@ -218,9 +218,24 @@ async function fetchRemoteCultos(): Promise<RemoteCulto[]> {
   return parseCultoRows(payload);
 }
 
+/** Por quanto tempo a resposta do Tom Louvores é reaproveitada (por instância do servidor). */
+const CACHE_MS = 2 * 60 * 1000;
+let cached: { at: number; cultos: Promise<RemoteCulto[]> } | null = null;
+
+function cachedRemoteCultos(): Promise<RemoteCulto[]> {
+  if (cached && Date.now() - cached.at < CACHE_MS) return cached.cultos;
+  const entry = { at: Date.now(), cultos: fetchRemoteCultos() };
+  cached = entry;
+  // Falha não fica guardada: a próxima visita tenta de novo.
+  entry.cultos.catch(() => {
+    if (cached === entry) cached = null;
+  });
+  return entry.cultos;
+}
+
 export async function loadRemoteCultos(): Promise<RemoteLoad> {
   try {
-    return { ok: true, cultos: await fetchRemoteCultos() };
+    return { ok: true, cultos: await cachedRemoteCultos() };
   } catch (error) {
     const message = error instanceof Error && error.message
       ? error.message

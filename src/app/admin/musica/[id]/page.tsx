@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 import { SONG_COLUMNS } from '@/lib/songs';
 import type { KeyOverride, Song } from '@/lib/types';
 
-export const metadata: Metadata = { title: { absolute: 'Editor - Lyra' } };
+export const metadata: Metadata = { title: 'Editar música' };
 export const dynamic = 'force-dynamic';
 
 const OVERRIDE_FULL = 'song_key_overrides(key, chords, instrumento)';

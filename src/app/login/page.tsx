@@ -4,20 +4,20 @@ import LoginSessionCleanup from '@/components/LoginSessionCleanup';
 import { ADMIN_HOME, safeNextPath } from '@/lib/auth';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Login' },
+  title: 'Entrar',
   description: 'Banco de Músicas do Lyra. Acesso restrito.',
   robots: { index: false, follow: false },
   openGraph: {
     type: 'website',
-    siteName: 'Banco de Músicas do Lyra',
-    title: 'Banco de Músicas do Lyra',
+    siteName: 'Lyra · Banco de Músicas INVB',
+    title: 'Lyra · Banco de Músicas INVB',
     description: 'Acesso restrito.',
     locale: 'pt_BR',
     images: [{ url: '/icons/lyra-db-lockup-512.png', width: 512, height: 512, alt: 'Lyra.db' }],
   },
   twitter: {
     card: 'summary',
-    title: 'Banco de Músicas do Lyra',
+    title: 'Lyra · Banco de Músicas INVB',
     description: 'Acesso restrito.',
   },
 };
@@ -46,7 +46,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           width={72}
           height={72}
         />
-        <h1 className="auth-title">Entrar</h1>
+        <h1 className="auth-title">Lyra · Banco de Músicas INVB</h1>
         <LoginForm next={target} />
       </div>
     </main>

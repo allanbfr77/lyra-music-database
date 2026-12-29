@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import PlaylistBoard from '@/components/PlaylistBoard';
+import PlaylistDateInput from '@/components/PlaylistDateInput';
 import { fillEmptyManualToms, loadManualItems, loadSongRefs } from '@/lib/playlist-db';
 import {
   PLAYLIST_MIGRATION_HINT,
@@ -62,15 +63,15 @@ export default async function PlaylistPage({
             <h1 className="page-title">Playlist</h1>
           </div>
           <p className="page-lead">
-            Listas dos cultos, iguais às do{' '}
+            As músicas de cada culto vêm automaticamente do{' '}
             <a href={TOM_LOUVORES_URL} target="_blank" rel="noopener noreferrer">
               Tom Louvores
             </a>
-            . As músicas que você incluir ficam só neste banco.
+            . O que você adicionar aqui fica só no Lyra e não é enviado para o Tom Louvores.
           </p>
         </header>
 
-        <form className="setlist-date" action="/playlist">
+        <div className="setlist-date">
           <p className="setlist-date__when">{formatPlaylistDate(date)}</p>
           <Link className="btn setlist-date__prev" href={`/playlist?data=${shiftIsoDate(date, -1)}`}>
             Anterior
@@ -79,22 +80,12 @@ export default async function PlaylistPage({
             <label className="visually-hidden" htmlFor="playlist-data">
               Data do culto
             </label>
-            <input
-              key={date}
-              id="playlist-data"
-              className="input setlist-date__input"
-              type="date"
-              name="data"
-              defaultValue={date}
-            />
-            <button className="btn btn--primary" type="submit">
-              Ir
-            </button>
+            <PlaylistDateInput date={date} />
           </div>
           <Link className="btn setlist-date__next" href={`/playlist?data=${shiftIsoDate(date, 1)}`}>
             Próximo
           </Link>
-        </form>
+        </div>
 
         {!remote.ok ? (
           <div className="alert alert--error" role="alert">

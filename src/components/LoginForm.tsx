@@ -9,7 +9,7 @@ export default function LoginForm({ next }: { next: string }) {
   const [state, action, busy] = useActionState(signIn, INITIAL);
 
   useEffect(() => {
-    document.title = 'Login';
+    document.title = 'Entrar · Lyra';
   }, []);
 
   return (

@@ -2264,7 +2264,14 @@ svg { flex: none; }
     gap: 10px;
     padding: 14px;
   }
-  .song-item__title { font-size: 15.5px; }
+  .song-item__title {
+    font-size: 15.5px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .song-item__artist { font-size: 13px; }
   .song-item__key { font-size: 12.5px; }
   .song-item__artist--col { display: none; }
@@ -2275,8 +2282,8 @@ svg { flex: none; }
   }
   .song-groups--lyrics .song-table-head { display: flex; }
   .letter-head { padding: 16px 14px 4px; }
-  .alpha-index { width: 22px; }
-  .alpha-index__letter { width: 18px; font-size: 10px; }
+  .alpha-index { width: 32px; margin-right: -8px; }
+  .alpha-index__letter { width: 32px; font-size: 12px; }
   .db-foot {
     flex-direction: row;
     align-items: center;
@@ -3520,7 +3527,7 @@ html:has(.slides-page) .shell {
 .auth-logo--on-light { display: none; }
 :root[data-theme='light'] .auth-logo--on-dark { display: none; }
 :root[data-theme='light'] .auth-logo--on-light { display: block; }
-.auth-box > .auth-title { margin-bottom: 22px; }
+.auth-box > .auth-title { margin-bottom: 22px; font-size: clamp(1.5rem, 4.5vw, 1.9rem); line-height: 1.2; text-wrap: balance; }
 .auth-label {
   margin: 0 0 12px;
   font-size: 12px;

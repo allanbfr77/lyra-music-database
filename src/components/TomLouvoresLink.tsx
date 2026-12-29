@@ -6,6 +6,7 @@ const HREF = 'https://louvores.invbotafogo.com.br/';
 const tomLouvoresSans = Inter({
   subsets: ['latin'],
   weight: ['600'],
+  preload: false,
   display: 'swap',
 });
 

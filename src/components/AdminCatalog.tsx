@@ -43,7 +43,7 @@ export default function AdminCatalog({
   const embedded = initialSongs !== null;
 
   useEffect(() => {
-    document.title = 'Lyra Database';
+    document.title = 'Admin · Lyra';
   }, []);
 
   useEffect(() => subscribeCatalog((snapshot) => {

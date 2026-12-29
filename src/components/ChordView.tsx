@@ -147,7 +147,7 @@ export default function ChordView({
   }, []);
 
   useEffect(() => {
-    document.title = `${activeSong.title} - Lyra`;
+    document.title = `${activeSong.title} · Lyra`;
   }, [activeSong.title]);
 
   const { chart, source } = useMemo(

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const url = cifraPath(song.slug, key, 'violao');
 
   return {
-    title: { absolute: `${song.title} - Lyra` },
+    title: song.title,
     alternates: { canonical: url },
   };
 }

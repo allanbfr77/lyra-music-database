@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!song) return { title: 'Música não encontrada' };
 
   return {
-    title: { absolute: `${song.title} - Lyra` },
+    title: song.title,
     alternates: { canonical: `/musica/${song.slug}` },
   };
 }

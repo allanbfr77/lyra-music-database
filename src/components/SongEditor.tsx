@@ -142,8 +142,8 @@ export default function SongEditor({ initial = EMPTY }: { initial?: EditorInitia
   const router = useRouter();
 
   useEffect(() => {
-    document.title = 'Editor - Lyra';
-  }, []);
+    document.title = `${initial.id ? 'Editar música' : 'Nova música'} · Lyra`;
+  }, [initial.id]);
 
   const [title, setTitle] = useState(initial.title);
   const [artist, setArtist] = useState(initial.artist);
@@ -458,10 +458,12 @@ export default function SongEditor({ initial = EMPTY }: { initial?: EditorInitia
       <div className="song-editor__head">
         <h1 className="song-editor__title">{initial.id ? 'Editar música' : 'Nova música'}</h1>
         <span className="header-spacer" />
-        <button className="btn btn--tint btn--sm" onClick={startNewSong} disabled={busy} type="button">
-          <PlusIcon size={13} />
-          Nova música
-        </button>
+        {initial.id ? (
+          <button className="btn btn--tint btn--sm" onClick={startNewSong} disabled={busy} type="button">
+            <PlusIcon size={13} />
+            Nova música
+          </button>
+        ) : null}
       </div>
 
       <p className="autosave-status" role="status" aria-live="polite" data-state={autosave}>
