@@ -1,5 +1,7 @@
 import { cache } from 'react';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
+import { headers } from 'next/headers';
+import { SESSION_HEADER } from '@/lib/auth-routes';
 import { createClient } from '@/lib/supabase/server';
 
 export {
@@ -61,7 +63,7 @@ export function accountLabelFromEmail(email: string | null | undefined): string 
 }
 
 export type AuthSession = {
-  user: User | null;
+  user: Pick<User, 'email'> | null;
   isAdmin: boolean;
 };
 
@@ -78,8 +80,14 @@ export async function getAuthUser(): Promise<User | null> {
   }
 }
 
-/** Sessão + se a conta é admin. Uma consulta por request. */
+/**
+ * Sessão + se a conta é admin, para montar a tela. Usa o que o middleware já
+ * conferiu; sem a anotação (visitante, por exemplo), pergunta ao Supabase.
+ */
 export const getAuthSession = cache(async (): Promise<AuthSession> => {
+  const checked = (await headers()).get(SESSION_HEADER);
+  if (checked !== null) return { user: { email: decodeURIComponent(checked) }, isAdmin: true };
+
   const user = await getAuthUser();
   if (!user) return { user: null, isAdmin: false };
   try {

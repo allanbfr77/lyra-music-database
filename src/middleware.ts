@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { hasValidApiKey } from '@/lib/api-auth';
-import { destinationForRole } from '@/lib/auth-routes';
+import { SESSION_HEADER, destinationForRole } from '@/lib/auth-routes';
 import { sessionCookieDefaults, sessionCookieOptions } from '@/lib/session-cookie';
 
 type CookieToSet = { name: string; value: string; options?: Record<string, unknown> };
@@ -11,6 +11,9 @@ const PUBLIC_PAGES = new Set(['/login', '/robots.txt', '/manifest.webmanifest'])
 function isApiPath(pathname: string): boolean {
   return pathname === '/api' || pathname.startsWith('/api/');
 }
+
+/** Arquivos estáticos: passam sem sessão (mas sem a anotação vinda de fora). */
+const STATIC_PATH = /^\/(_next\/|icons\/|logo\.png|favicon\.ico|sw\.js)/;
 
 function isPublicPage(pathname: string): boolean {
   return PUBLIC_PAGES.has(pathname);
@@ -66,10 +69,13 @@ function unauthorized() {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const api = isApiPath(pathname);
+  // Sempre primeiro: ninguém de fora pode mandar a anotação de sessão.
+  request.headers.delete(SESSION_HEADER);
+  if (STATIC_PATH.test(pathname)) return NextResponse.next({ request });
   request.headers.set('x-lyra-pathname', pathname);
 
   if (request.method === 'OPTIONS' && api) {
-    return withPrivateHeaders(NextResponse.next());
+    return withPrivateHeaders(NextResponse.next({ request }));
   }
 
   const pending: CookieToSet[] = [];
@@ -78,7 +84,7 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  let user: { id: string } | null = null;
+  let user: { id: string; email?: string } | null = null;
   let supabase: ReturnType<typeof createServerClient> | null = null;
 
   if (url && anonKey) {
@@ -148,11 +154,17 @@ export async function middleware(request: NextRequest) {
       const destination = new URL(destinationForRole(true, next), request.url);
       return finish(NextResponse.redirect(destination), pending);
     }
+
+    // A página não precisa repetir getUser + is_admin.
+    request.headers.set(SESSION_HEADER, encodeURIComponent(user.email ?? ''));
+    response = NextResponse.next({ request });
   }
 
   return finish(response, pending);
 }
 
 export const config = {
-  matcher: ['/((?!_next/|icons/|logo\\.png|favicon\\.ico|sw\\.js).*)'],
+  // Também passa pelos caminhos de arquivo: um endereço inexistente em /icons/
+  // monta a página 404, que lê a anotação de sessão.
+  matcher: ['/((?!_next/static/|_next/image).*)'],
 };

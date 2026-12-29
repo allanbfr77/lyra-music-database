@@ -33,3 +33,10 @@ export function destinationForRole(isAdmin: boolean, rawNext?: string | null): s
   const pathOnly = path.split(/[?#]/, 1)[0];
   return isAdminPath(pathOnly) ? path : ADMIN_HOME;
 }
+
+/**
+ * Anotação do middleware para as páginas: "esta sessão é de um admin, e-mail X".
+ * O middleware apaga o que vier de fora antes de escrever. Serve só para montar
+ * a tela; gravações e dados continuam conferidos pelo Supabase.
+ */
+export const SESSION_HEADER = 'x-lyra-session';
